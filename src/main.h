@@ -52,11 +52,6 @@
 #define LORA_DRIFT_THRESHOLD 2 // Min for action
 #define LORA_DRIFT_CORRECTION 1 // Max to correct
 
-// --------- IO AND DISPLAY
-
-// Interval in ms between display updates
-#define DISPLAY_CYCLE 250
-
 // Standard MSP serial speed
 #define SERIAL_SPEED 115200
 
@@ -104,8 +99,6 @@ struct config_t {
     uint16_t slot_spacing;
     int16_t lora_timing_delay;
     int16_t msp_after_tx_delay;
-
-    bool display_enable;
 };
 
 struct system_t {
@@ -130,16 +123,6 @@ struct system_t {
     int32_t drift = 0;
     // Amount by which we'll offset our next transmission
     int drift_correction = 0;
-    // If display is enabled
-    bool display_enable = true;
-    // Current page on OLED
-    uint8_t display_page = 0;
-    // millis() when the display contents were last updated
-    uint32_t display_updated = 0;
-    // millis() when the button was last released
-    uint32_t io_button_released = 0;
-    // Whether button is pressed
-    bool io_button_pressed = false;
 
     // Timestamp when the last scan cycle began
     uint32_t cycle_scan_begin;

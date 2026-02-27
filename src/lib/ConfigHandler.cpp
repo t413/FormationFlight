@@ -44,7 +44,6 @@ void config_init(bool forcedefault)
         cfg.lora_timing_delay = LORA_M3_TIMING_DELAY;
         cfg.msp_after_tx_delay = LORA_M3_MSP_AFTER_TX_DELAY;
 
-        cfg.display_enable = 1;
         config_save();
     }
 }
