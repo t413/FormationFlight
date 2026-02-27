@@ -1,5 +1,5 @@
 #include "MSP_GNSS.h"
-#include "../MSP/MSPManager.h"
+#include "../MSPManager/MSPManager.h"
 
 MSP_GNSS::MSP_GNSS()
 {

@@ -13,8 +13,8 @@
 #define DBGLN(x) do { if (DEBUG) { Serial.printf("%lu: ", millis()); Serial.println(x); } } while (0)
 #define DBGF(...) do { if (DEBUG) { Serial.printf("%lu: ", millis()); Serial.printf(__VA_ARGS__); } } while (0)
 
-#include "lib/MSP/MSP.h"
-#include "lib/MSP/MSPManager.h"
+#include "MSP.h"
+#include "lib/MSPManager/MSPManager.h"
 // -------- GENERAL
 
 #define PRODUCT_NAME "FormationFlight"

@@ -14,7 +14,7 @@
 // Internals
 #include <lib/Cryptography/CryptoManager.h>
 #include <lib/Peers/PeerManager.h>
-#include <lib/MSP/MSPManager.h>
+#include <lib/MSPManager/MSPManager.h>
 #include <lib/Statistics/StatsManager.h>
 // GNSS
 #include <lib/GNSS/GNSSManager.h>
