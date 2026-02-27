@@ -21,8 +21,7 @@
 
 #pragma once
 
-#include <Arduino.h>
-#include <Stream.h>
+#include <stdint.h>
 
 // requests & replies
 #define MSP_API_VERSION            1
@@ -71,6 +70,7 @@
 #define MSP_SET_RAW_GPS          201 // fix, numsat, lat, lon, alt, speed
 #define MSP_SET_WP               209 // sets a given WP (WP#, lat, lon, alt, flags)
 
+#define MSP_DISPLAYPORT          182 // MSP DisplayPort / Canvas Mode
 // radar commands
 #define MSP_SET_RADAR_POS        248 //SET radar position information
 #define MSP_SET_RADAR_ITD        249 //SET radar information to display
@@ -698,44 +698,31 @@ struct msp_radar_itd_t {
 /////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////
 
-class MSP {
+enum MSPBufferState {
+  MSP_BUFFER_INCOMPLETE,
+  MSP_BUFFER_VALID,
+  MSP_BUFFER_INVALID
+};
 
+class MSPBuffer {
   public:
-
-    void begin(Stream & stream, uint32_t timeout = 100);
-
-    // low level functions
-
-    uint8_t crc8_dvb_s2(uint8_t crc, byte a);
-
-    void send(uint8_t messageID, void * payload, uint8_t size);
-
-        void send2(uint16_t messageID, void * payload, uint8_t size);
-
-    bool recv(uint8_t * messageID, void * payload, uint8_t maxSize, uint8_t * recvSize);
-
-        bool recv2(uint16_t * messageID, void * payload, uint8_t maxSize, uint8_t * recvSize);
-    
-    bool waitFor(uint8_t messageID, void * payload, uint8_t maxSize, uint8_t * recvSize = NULL);
-
-        bool waitFor2(uint16_t messageID, void * payload, uint8_t maxSize, uint8_t * recvSize = NULL);
-    
-    bool request(uint8_t messageID, void * payload, uint8_t maxSize, uint8_t * recvSize = NULL);
-
-    bool command(uint8_t messageID, void * payload, uint8_t size, bool waitACK = true);
-
-        bool command2(uint16_t messageID, void * payload, uint8_t size, bool waitACK = true);
-
+    MSPBuffer();
+    MSPBufferState addData(uint8_t c);
+    uint16_t getMessageID();
+    const void* getPayload();
+    uint16_t getPayloadSize();
     void reset();
 
-    // high level functions
-
-    bool getActiveModes(uint32_t * activeModes);
-
+    static uint16_t mkPkt(uint8_t *buf, uint16_t id, const void *payload, uint8_t len);
 
   private:
-
-    Stream * _stream;
-    uint32_t _timeout;
-
+    uint8_t state_; // 0=IDLE, 1=$, 2=M, 3=<, 4=SIZE, 5=CMD, 6=PAYLOAD, 7=CHECKSUM
+    uint8_t v2_;
+    uint16_t messageID_;
+    uint16_t payloadSize_;
+    uint16_t payloadIndex_;
+    uint8_t checksum_;
+    uint8_t payload_[256];
 };
+
+uint8_t crc8_dvb_s2(uint8_t crc, uint8_t a);
